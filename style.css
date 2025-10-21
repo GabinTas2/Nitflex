@@ -3,6 +3,16 @@
   padding: 0;
 }
 
+body {
+  background: linear-gradient(to right, darkred, black);
+  font-family: "Bebas Neue";
+  color: white;
+}
+
+main{
+  padding-top: 75px;
+}
+
 header {
   background-color: black !important;
   color: white;
@@ -14,9 +24,10 @@ header {
   position: fixed;
 }
 
-header img{
-    height:75px ;
-    width: 75px;
+header img {
+  height: 75px;
+  width: 75px;
+  box-shadow: inset;
 }
 
 #gauche {
@@ -24,15 +35,15 @@ header img{
   gap: 10px;
 }
 
-#gauche nav{
-    display: flex;
-    align-items: center;
+#gauche nav {
+  display: flex;
+  align-items: center;
 }
 
 #gauche ul {
   display: flex;
   list-style: none;
-  gap: 10px; 
+  gap: 10px;
 }
 
 a {
@@ -40,11 +51,82 @@ a {
   color: inherit;
 }
 
+section h2 {
+  margin-left: 15px;
+}
+
+section {
+  margin-bottom: 20px;
+}
+
 #accueil {
   text-align: center;
   padding-top: 100px;
 }
 
+/* === SECTION ACCUEIL / OFFRES === */
+.offres-container {
+  display: flex;
+  justify-content: space-around;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 50px;
+}
+
+.offre {
+  background-color: #1f1f1f;
+  border-radius: 15px;
+  padding: 30px;
+  width: 280px;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.offre:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+}
+
+.offre h2 {
+  color: #e50914;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.offre .prix {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.offre ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 25px;
+}
+
+.offre ul li {
+  margin: 10px 0;
+  color: #bbb;
+  font-size: 1.1rem;
+}
+
+.offre button {
+  background-color: #e50914;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+.offre button:hover {
+  background-color: #b00610;
+}
+
+/* === SERIES / IMAGES === */
 .articleSerie {
   display: flex;
   justify-content: space-around;
@@ -53,18 +135,17 @@ a {
 section img {
   width: 194px;
   height: 300px;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 5px;
 }
 
-section #accueil {
-  margin-top: 50%;
+section img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
 }
 
-body {
-  background: linear-gradient(to right, darkRed , black);
-  font-family: "Bebas Neue";
-  color: white;
-}
-
+/* === FOOTER === */
 footer {
   background-color: black !important;
   text-align: center;
