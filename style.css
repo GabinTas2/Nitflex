@@ -1,0 +1,73 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: black !important;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 75px;
+  width: 100%;
+  position: fixed;
+}
+
+header img{
+    height:75px ;
+    width: 75px;
+}
+
+#gauche {
+  display: flex;
+  gap: 10px;
+}
+
+#gauche nav{
+    display: flex;
+    align-items: center;
+}
+
+#gauche ul {
+  display: flex;
+  list-style: none;
+  gap: 10px; 
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#accueil {
+  text-align: center;
+  padding-top: 100px;
+}
+
+.articleSerie {
+  display: flex;
+  justify-content: space-around;
+}
+
+section img {
+  width: 194px;
+  height: 300px;
+}
+
+section #accueil {
+  margin-top: 50%;
+}
+
+body {
+  background: linear-gradient(to right, darkRed , black);
+  font-family: "Bebas Neue";
+  color: white;
+}
+
+footer {
+  background-color: black !important;
+  text-align: center;
+  height: 75px;
+  padding-top: 25px;
+}
