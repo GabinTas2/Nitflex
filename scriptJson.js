@@ -6,6 +6,7 @@ function chargerNitflexJson() {
   xhr.onload = function () {
     if (xhr.status === 200) {
       let data = JSON.parse(xhr.responseText);
+      afficheFilmJson(data);
       console.log(data);
     } else {
       console.error("Erreur de chargement JSON :", xhr.status);
@@ -22,3 +23,88 @@ function chargerNitflexJson() {
 }
 
 chargerNitflexJson()
+
+function afficheFilmJson(data) {
+  // Récupérer le conteneur HTML où afficher les films
+  let container = document.getElementById("films");
+  container.textContent = "";
+
+  // Créer un titre pour la section
+  let titre = document.createElement("h2");
+  titre.textContent = "Films";
+  container.appendChild(titre);
+
+  // Récupérer la liste des films
+  let films = data.netflop.films.film;
+  console.log(films);
+
+  // Parcourir le tableau JSON de films
+  for (let i = 0; i < films.length; i++) {
+    let filmCard = creerCarteJSON(films[i]); // fonction corrigée
+    container.appendChild(filmCard);
+  }
+}
+
+function creerCarteJSON(film) {
+  // Création du conteneur principal
+  let card = document.createElement("div");
+  card.className = "card";
+
+  // Récupération des valeurs JSON
+  let nom = film.nom;
+  let genre = film.genre;
+  let real = film.realisateur;
+  let dateSortie = film.dateSortie;
+  let resumer = film.resumer;
+  let url = film.url;
+  let itemId = film["_xml:id"]; // on récupère bien ton identifiant
+  let itemType = "film"; // tu peux le fixer ici
+
+  // Image
+  let image = document.createElement("img");
+  image.src = url;
+  image.alt = nom;
+  image.className = "card-image";
+
+  // Conteneur d’infos
+  let infoDiv = document.createElement("div");
+  infoDiv.className = "card-info";
+
+  // Titre
+  let titreElement = document.createElement("h3");
+  titreElement.textContent = nom;
+
+  // Genre
+  let genreElement = document.createElement("p");
+  genreElement.innerHTML = `<strong>Genre:</strong> ${genre}`;
+
+  // Réalisateur
+  let realElement = document.createElement("p");
+  realElement.innerHTML = `<strong>Réalisateur:</strong> ${real}`;
+
+  // Date de sortie
+  let dateElement = document.createElement("p");
+  dateElement.innerHTML = `<strong>Date de sortie:</strong> ${dateSortie}`;
+
+  // Résumé
+  let resumerElement = document.createElement("p");
+  resumerElement.className = "resume";
+  resumerElement.innerHTML = `<strong>Résumé:</strong> ${resumer}`;
+
+  // Assemblage
+  infoDiv.appendChild(titreElement);
+  infoDiv.appendChild(genreElement);
+  infoDiv.appendChild(realElement);
+  infoDiv.appendChild(dateElement);
+  infoDiv.appendChild(resumerElement);
+
+  card.appendChild(image);
+  card.appendChild(infoDiv);
+
+  // Rendre la carte cliquable
+  card.onclick = function () {
+    window.location.href = `details.html?id=${itemId}&type=${itemType}`;
+  };
+
+  return card;
+}

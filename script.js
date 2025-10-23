@@ -27,7 +27,6 @@ function chargerNitflexXml() {
       afficheFilmsXml(xmlDoc);
       afficheMangaXml(xmlDoc);
       afficheDocuXml(xmlDoc);
-      console.log(xmlDoc);
     } else {
       console.error("erreur lors du chargement du fichier XML");
       console.error("status :", xhr.status);
