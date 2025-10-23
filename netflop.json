@@ -44,7 +44,7 @@
 		"series": {
 			"serie": [
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/s1.jpg",
 					"nom": "Walking Dead",
 					"genre": "Horreur",
 					"realisateur": "Robert Kirkman",
@@ -53,7 +53,7 @@
 					"_xml:id": "1"
 				},
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/s2.jpg",
 					"nom": "Game of Thrones",
 					"genre": "Aventure",
 					"realisateur": "D.Weiss",
@@ -62,7 +62,7 @@
 					"_xml:id": "2"
 				},
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/s3.jpg",
 					"nom": "Malcom",
 					"genre": "Comedie",
 					"realisateur": "L.Boomer",
@@ -71,7 +71,7 @@
 					"_xml:id": "3"
 				},
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/s4.jpg",
 					"nom": "House of CArd",
 					"genre": "Drame",
 					"realisateur": "D.Weiss",
@@ -85,7 +85,7 @@
 		"documentaires": {
 			"documentaire": [
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/d1.jpg",
 					"nom": "Super High Me",
 					"genre": "Documentaire",
 					"realisateur": "Michael Lieden",
@@ -94,7 +94,7 @@
 					"_xml:id": "1"
 				},
 				{
-					"url": "Pictures/f2.jpg",
+					"url": "Pictures/d2.jpg",
 					"nom": "Le Peuple Migrateur",
 					"genre": "Documentaire",
 					"realisateur": "Jacques Perrin",
@@ -103,7 +103,7 @@
 					"_xml:id": "2"
 				},
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/d3.jpg",
 					"nom": "Bowling for Columbine",
 					"genre": "Documentaire",
 					"realisateur": "Michael Moore",
@@ -112,7 +112,7 @@
 					"_xml:id": "3"
 				},
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/d4.jpg",
 					"nom": "Citizenfour",
 					"genre": "Documentaire",
 					"realisateur": "Laura Poitras",
@@ -126,7 +126,7 @@
 		"mangas": {
 			"manga": [
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/m1.jpg",
 					"nom": "Ghost in the Shell",
 					"genre": "cyberpunk",
 					"realisateur": "Mamoru Oshii",
@@ -135,7 +135,7 @@
 					"_xml:id": "1"
 				},
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/m2.jpg",
 					"nom": "Perfect Blue",
 					"genre": "thriller",
 					"realisateur": "Satoshi Kon",
@@ -147,7 +147,7 @@
 					"_xml:id": "2"
 				},
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/m3.jpg",
 					"nom": "Le voyage de Chihiro",
 					"genre": "fantastique",
 					"realisateur": "Hayao Miyazaki",
@@ -159,7 +159,7 @@
 					"_xml:id": "3"
 				},
 				{
-					"url": "Pictures/f1.jpg",
+					"url": "Pictures/m4.jpg",
 					"nom": "Le tombeau des lucioles",
 					"genre": "drame",
 					"realisateur": "Isao Takahata",

@@ -6,8 +6,20 @@ function chargerNitflexJson() {
   xhr.onload = function () {
     if (xhr.status === 200) {
       let data = JSON.parse(xhr.responseText);
-      afficheFilmJson(data);
       console.log(data);
+      let dataFilm = data.netflop.films
+      console.log(dataFilm);
+      let dataSerie = data.netflop.series
+      console.log(dataSerie);
+      let dataManga = data.netflop.mangas
+      console.log(dataManga);
+      let dataDocu = data.netflop.documentaires
+      console.log(dataDocu);
+      afficheFilmJson(dataFilm);
+      afficheSerieJson(dataSerie);
+      afficheMangaJson(dataManga);
+      afficheDocuJson(dataDocu);
+      
     } else {
       console.error("Erreur de chargement JSON :", xhr.status);
     }
@@ -35,30 +47,92 @@ function afficheFilmJson(data) {
   container.appendChild(titre);
 
   // Récupérer la liste des films
-  let films = data.netflop.films.film;
-  console.log(films);
+  let films = data.film;
+  console.log(films)
 
   // Parcourir le tableau JSON de films
   for (let i = 0; i < films.length; i++) {
-    let filmCard = creerCarteJSON(films[i]); // fonction corrigée
+    let filmCard = creerCarteJSON(films[i]);
     container.appendChild(filmCard);
   }
 }
 
-function creerCarteJSON(film) {
+function afficheSerieJson(data) {
+  // Récupérer le conteneur HTML où afficher les films
+  let container = document.getElementById("series");
+  container.textContent = "";
+
+  // Créer un titre pour la section
+  let titre = document.createElement("h2");
+  titre.textContent = "Series";
+  container.appendChild(titre);
+
+  // Récupérer la liste des films
+  let series = data.serie;
+  console.log(series)
+
+  // Parcourir le tableau JSON de films
+  for (let i = 0; i < series.length; i++) {
+    let serieCard = creerCarteJSON(series[i]);
+    container.appendChild(serieCard);
+  }
+}
+
+function afficheDocuJson(data) {
+  // Récupérer le conteneur HTML où afficher les films
+  let container = document.getElementById("docu");
+  container.textContent = "";
+
+  // Créer un titre pour la section
+  let titre = document.createElement("h2");
+  titre.textContent = "Documentaires";
+  container.appendChild(titre);
+
+  // Récupérer la liste des films
+  let docu = data.documentaire;
+  console.log(docu)
+
+  // Parcourir le tableau JSON de films
+  for (let i = 0; i < docu.length; i++) {
+    let docuCard = creerCarteJSON(docu[i]);
+    container.appendChild(docuCard);
+  }
+}
+
+function afficheMangaJson(data) {
+  // Récupérer le conteneur HTML où afficher les films
+  let container = document.getElementById("manga");
+  container.textContent = "";
+
+  // Créer un titre pour la section
+  let titre = document.createElement("h2");
+  titre.textContent = "Mangas";
+  container.appendChild(titre);
+
+  // Récupérer la liste des films
+  let mangas = data.manga;
+  console.log(mangas)
+
+  // Parcourir le tableau JSON de films
+  for (let i = 0; i < mangas.length; i++) {
+    let mangaCard = creerCarteJSON(mangas[i]);
+    container.appendChild(mangaCard);
+  }
+}
+
+function creerCarteJSON(item) {
   // Création du conteneur principal
   let card = document.createElement("div");
   card.className = "card";
 
   // Récupération des valeurs JSON
-  let nom = film.nom;
-  let genre = film.genre;
-  let real = film.realisateur;
-  let dateSortie = film.dateSortie;
-  let resumer = film.resumer;
-  let url = film.url;
-  let itemId = film["_xml:id"]; // on récupère bien ton identifiant
-  let itemType = "film"; // tu peux le fixer ici
+  let nom = item.nom;
+  let genre = item.genre;
+  let real = item.realisateur;
+  let dateSortie = item.dateSortie;
+  let resumer = item.resumer;
+  let url = item.url;
+  let itemId = item["_xml:id"]; // on récupère bien ton identifiant
 
   // Image
   let image = document.createElement("img");
@@ -103,7 +177,7 @@ function creerCarteJSON(film) {
 
   // Rendre la carte cliquable
   card.onclick = function () {
-    window.location.href = `details.html?id=${itemId}&type=${itemType}`;
+    window.location.href = `details.html?id=${itemId}&type=${nom}`;
   };
 
   return card;
