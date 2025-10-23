@@ -63,7 +63,7 @@
   </films>
   <series>
     <serie id="serie_1">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/s1.jpg</url>
       <nom>Walking Dead</nom>
       <genre>Horreur</genre>
       <realisateur>Robert Kirkman</realisateur>
@@ -82,7 +82,7 @@
       </resumer>
     </serie>
     <serie id="serie_2">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/s2.jpg</url>
       <nom>Game of Thrones</nom>
       <genre>Aventure</genre>
       <realisateur>D.Weiss</realisateur>
@@ -102,7 +102,7 @@
       </resumer>
     </serie>
     <serie id="serie_3">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/s3.jpg</url>
       <nom>Malcom</nom>
       <genre>Comedie</genre>
       <realisateur>L.Boomer</realisateur>
@@ -121,7 +121,7 @@
       </resumer>
     </serie>
     <serie id="serie_4">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/s4.jpg</url>
       <nom>House of Card</nom>
       <genre>Drame</genre>
       <realisateur>D.Weiss</realisateur>
@@ -140,7 +140,7 @@
   </series>
   <documentaires>
     <documentaire id="documentaire_1">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/d1.jpg</url>
       <nom>Super High Me</nom>
       <genre>Documentaire</genre>
       <realisateur>Michael Lieden</realisateur>
@@ -151,7 +151,7 @@
       </resumer>
     </documentaire>
     <documentaire id="documentaire_2">
-      <url>Pictures/f2.jpg</url>
+      <url>Pictures/d2.jpg</url>
       <nom>Le Peuple Migrateur</nom>
       <genre>Documentaire</genre>
       <realisateur>Jacques Perrin</realisateur>
@@ -164,7 +164,7 @@
       </resumer>
     </documentaire>
     <documentaire id="documentaire_3">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/d3.jpg</url>
       <nom>Bowling for Columbine</nom>
       <genre>Documentaire</genre>
       <realisateur>Michael Moore</realisateur>
@@ -176,7 +176,7 @@
       </resumer>
     </documentaire>
     <documentaire id="documentaire_4">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/d4.jpg</url>
       <nom>Citizenfour</nom>
       <genre>Documentaire</genre>
       <realisateur>Laura Poitras</realisateur>
@@ -191,7 +191,7 @@
   </documentaires>
   <mangas>
     <manga id="manga_1">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/m1.jpg</url>
       <nom>Ghost in the Shell</nom>
       <genre>cyberpunk </genre>
       <realisateur> Mamoru Oshii</realisateur>
@@ -202,7 +202,7 @@
       </resumer>
     </manga>
     <manga id="manga_2">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/m2.jpg</url>
       <nom>Perfect Blue</nom>
       <genre>thriller </genre>
       <realisateur>  Satoshi Kon</realisateur>
@@ -214,7 +214,7 @@
       </resumer>
     </manga>
     <manga id="manga_3">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/m3.jpg</url>
       <nom>Le voyage de Chihiro</nom>
       <genre>fantastique </genre>
       <realisateur> Hayao Miyazaki</realisateur>
@@ -227,7 +227,7 @@
       </resumer>
     </manga>
     <manga id="manga_4">
-      <url>Pictures/f1.jpg</url>
+      <url>Pictures/m4.jpg</url>
       <nom>Le tombeau des lucioles</nom>
       <genre> drame</genre>
       <realisateur>Isao Takahata</realisateur>

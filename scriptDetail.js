@@ -1,61 +1,53 @@
-function getUrlParams(){
+function getUrlParams() {
   let params = new URLSearchParams(window.location.search);
-  return{
-    id : params.get("id"),
-    type : params.get("type")
-  }
+  return {
+    id: params.get("id"),
+    type: params.get("type"),
+  };
 }
 
-function chercherItemById(xmlDoc, itemId, itemType){
+function chercherItemById(xmlDoc, itemId, itemType) {
   // On cherche l'element dans notre xml par son type (films,series,etc...)
   let items = xmlDoc.getElementsByTagName(itemType);
-  console.log(items)
+  console.log(items);
 
   // On parcours la liste des items
-  for(i = 0; i<items.length ;i++){
-    let item = items[i]
+  for (i = 0; i < items.length; i++) {
+    let item = items[i];
     // on verifie so l'item a un attribut id
     // .hasAttribute = regarde si l'element a un attribut
-    if(item.hasAttribute('id') && item.getAttribute('id') === itemId ){
+    if (item.hasAttribute("id") && item.getAttribute("id") === itemId) {
       return item;
-    }  
+    }
   }
 }
 
+function afficheitem(xmlDoc, itemType, itemId) {
+  // Récupérer le conteneur HTML où afficher les documentaires
+  let container = document.getElementById("image-choisi");
 
-// function afficheitem(item){
+  // Créer un titre pour la section
+  let titre = document.createElement("h2");
+  titre.textContent = itemType;
+  container.appendChild(titre);
 
-//     // Récupérer le conteneur HTML où afficher les documentaires
-//   let container = document.getElementById("image-choisi");
+  // Récupérer TOUS les Elements <manga> du xml
+  // getElementByTagName() retourne une collection de tous les elements avec ce nom de balise
+  let items = xmlDoc.getElementsByTagName(itemType);
+  console.log(items);
 
-//   // Créer un titre pour la section
-//   let titre = document.createElement("h2");
-//   titre.textContent =  itemType;
-//   container.appendChild(titre); 
+  //Parcourir tous les mangas (attention manga est un HTMLCollection, du coup pas un vrai tableau !
+  let itemCard = creerCarteXML(items[itemId]);
+  container.appendChild(itemCard);
+}
 
-//   // Récupérer TOUS les Elements <manga> du xml
-//   // getElementByTagName() retourne une collection de tous les elements avec ce nom de balise
-//   let item = xmlDoc.getElementsByTagName(itemType);
-//   console.log(item);
-
-//   //Parcourir tous les mangas (attention manga est un HTMLCollection, du coup pas un vrai tableau !)
-//   for (let i = 0; i < item.length; i++) {
-//     let itemCard = creerCarteXML(item[i]);
-//     container.appendChild(itemCard);  
-//   }
-// }
-
-  
-
-
-
-function chargerItemDetail(){
+function chargerItemDetail() {
   let urlParams = getUrlParams();
   let itemId = urlParams.id;
   let itemType = urlParams.type;
-  console.log(itemId, itemType)
-  
-  let xhr = new XMLHttpRequest()
+  console.log(itemId, itemType);
+
+  let xhr = new XMLHttpRequest();
 
   // Configurer une requete
   // utiliser la méthode 'GET' = pour récupérer des données
@@ -77,6 +69,7 @@ function chargerItemDetail(){
       // 'text/xml' = type MIME pour indiquer que c'est du XML
       let xmlDoc = parser.parseFromString(xhr.responseText, "text/xml");
       let item = chercherItemById(xmlDoc, itemId, itemType);
+      afficheitem(xmlDoc, itemType, itemId);
       console.log(item);
 
       console.log(xmlDoc);
@@ -96,9 +89,7 @@ function chargerItemDetail(){
   xhr.send();
 }
 
-console.log(chargerItemDetail())
-
-
+console.log(chargerItemDetail());
 
 function creerCarteXML(item) {
   // Creer le conteneur de la carte
@@ -120,7 +111,6 @@ function creerCarteXML(item) {
   let resumer = item.getElementsByTagName("resumer")[0].textContent.trim();
   // recuperer l'url de l'image depuis la balise <url>
   let url = item.getElementsByTagName("url")[0].textContent;
-
 
   // creer un element img pour afficher l'image
   let image = document.createElement("img");
@@ -187,5 +177,3 @@ function creerCarteXML(item) {
   // On retourne la carte complete
   return card;
 }
-
-
