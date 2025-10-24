@@ -7,19 +7,18 @@ function chargerNitflexJson() {
     if (xhr.status === 200) {
       let data = JSON.parse(xhr.responseText);
       console.log(data);
-      let dataFilm = data.netflop.films
+      let dataFilm = data.netflop.films;
       console.log(dataFilm);
-      let dataSerie = data.netflop.series
+      let dataSerie = data.netflop.series;
       console.log(dataSerie);
-      let dataManga = data.netflop.mangas
+      let dataManga = data.netflop.mangas;
       console.log(dataManga);
-      let dataDocu = data.netflop.documentaires
+      let dataDocu = data.netflop.documentaires;
       console.log(dataDocu);
       afficheFilmJson(dataFilm);
       afficheSerieJson(dataSerie);
       afficheMangaJson(dataManga);
       afficheDocuJson(dataDocu);
-      
     } else {
       console.error("Erreur de chargement JSON :", xhr.status);
     }
@@ -34,8 +33,6 @@ function chargerNitflexJson() {
   xhr.send();
 }
 
-chargerNitflexJson()
-
 function afficheFilmJson(data) {
   // Récupérer le conteneur HTML où afficher les films
   let container = document.getElementById("films");
@@ -48,11 +45,11 @@ function afficheFilmJson(data) {
 
   // Récupérer la liste des films
   let films = data.film;
-  console.log(films)
+  console.log(films);
 
   // Parcourir le tableau JSON de films
   for (let i = 0; i < films.length; i++) {
-    let filmCard = creerCarteJSON(films[i]);
+    let filmCard = creerCarteJSON(films[i],"film");
     container.appendChild(filmCard);
   }
 }
@@ -69,11 +66,11 @@ function afficheSerieJson(data) {
 
   // Récupérer la liste des films
   let series = data.serie;
-  console.log(series)
+  console.log(series);
 
   // Parcourir le tableau JSON de films
   for (let i = 0; i < series.length; i++) {
-    let serieCard = creerCarteJSON(series[i]);
+    let serieCard = creerCarteJSON(series[i],"serie");
     container.appendChild(serieCard);
   }
 }
@@ -90,11 +87,11 @@ function afficheDocuJson(data) {
 
   // Récupérer la liste des films
   let docu = data.documentaire;
-  console.log(docu)
+  console.log(docu);
 
   // Parcourir le tableau JSON de films
   for (let i = 0; i < docu.length; i++) {
-    let docuCard = creerCarteJSON(docu[i]);
+    let docuCard = creerCarteJSON(docu[i],"documentaire");
     container.appendChild(docuCard);
   }
 }
@@ -111,16 +108,16 @@ function afficheMangaJson(data) {
 
   // Récupérer la liste des films
   let mangas = data.manga;
-  console.log(mangas)
+  console.log(mangas);
 
   // Parcourir le tableau JSON de films
   for (let i = 0; i < mangas.length; i++) {
-    let mangaCard = creerCarteJSON(mangas[i]);
+    let mangaCard = creerCarteJSON(mangas[i],"manga");
     container.appendChild(mangaCard);
   }
 }
 
-function creerCarteJSON(item) {
+function creerCarteJSON(item,type) {
   // Création du conteneur principal
   let card = document.createElement("div");
   card.className = "card";
@@ -131,8 +128,10 @@ function creerCarteJSON(item) {
   let real = item.realisateur;
   let dateSortie = item.dateSortie;
   let resumer = item.resumer;
+
   let url = item.url;
-  let itemId = item["_xml:id"]; // on récupère bien ton identifiant
+  let itemId = item.id; // on récupère bien ton identifiant
+  let itemType = type;
 
   // Image
   let image = document.createElement("img");
@@ -175,10 +174,16 @@ function creerCarteJSON(item) {
   card.appendChild(image);
   card.appendChild(infoDiv);
 
-  // Rendre la carte cliquable
   card.onclick = function () {
-    window.location.href = `details.html?id=${itemId}&type=${nom}`;
+    window.location.href = `details.html?id=${itemId}&type=${type}`;
   };
 
   return card;
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+  console.log("Le DOM est chargé, lancement de nitflex avec DOMParser...");
+
+  // Execute la fonction chargerNitflexXml
+  chargerNitflexJson();
+});
