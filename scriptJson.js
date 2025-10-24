@@ -1,145 +1,173 @@
+/**
+ * ===============================
+ *  NITFLEX - CHARGEMENT JSON
+ * ===============================
+ * Ce script permet de charger dynamiquement un fichier JSON contenant des films, séries,
+ * documentaires et mangas, puis d'afficher ces données dans le DOM sous forme de cartes cliquables.
+ */
+
+/**
+ * Fonction principale pour charger le fichier JSON "netflop.json" et afficher son contenu.
+ * Elle utilise XMLHttpRequest pour récupérer les données de manière asynchrone,
+ * puis appelle les fonctions d’affichage spécifiques à chaque catégorie.
+ */
 function chargerNitflexJson() {
+  // Création d'un nouvel objet XMLHttpRequest pour communiquer avec le serveur
   let xhr = new XMLHttpRequest();
 
+  // Configuration de la requête :
+  // "GET" → méthode utilisée pour récupérer des données
+  // "netflop.json" → fichier à charger
+  // true → requête asynchrone (ne bloque pas l'exécution du reste du code)
   xhr.open("GET", "netflop.json", true);
 
+  /**
+   * Gestionnaire d'événement : se déclenche lorsque la requête est terminée.
+   */
   xhr.onload = function () {
+    // Vérifie si la requête a réussi (code HTTP 200 = OK)
     if (xhr.status === 200) {
+      // Convertit la réponse JSON (texte brut) en objet JavaScript
       let data = JSON.parse(xhr.responseText);
-      console.log(data);
+
+      // Extraction des chemins des différentes catégories dans le fichier JSON
       let dataFilm = data.netflop.films;
-      console.log(dataFilm);
       let dataSerie = data.netflop.series;
-      console.log(dataSerie);
       let dataManga = data.netflop.mangas;
-      console.log(dataManga);
       let dataDocu = data.netflop.documentaires;
-      console.log(dataDocu);
+
+      // Appel des fonctions d'affichage pour chaque type de contenu
       afficheFilmJson(dataFilm);
       afficheSerieJson(dataSerie);
       afficheMangaJson(dataManga);
       afficheDocuJson(dataDocu);
     } else {
+      // Si la requête échoue, afficher le code d’erreur dans la console
       console.error("Erreur de chargement JSON :", xhr.status);
     }
   };
 
-  // gérer les erreurs réseaux
+  /**
+   * Gestion des erreurs réseau (ex: pas de connexion, fichier manquant, etc.)
+   */
   xhr.onerror = function () {
-    console.error("erreur reseau lors du chargement du fichier xml");
-    alert("impossible de charger les données. Vérifier votre connexion !");
+    console.error("Erreur réseau lors du chargement du fichier JSON");
+    alert("Impossible de charger les données. Vérifiez votre connexion !");
   };
-  // on envoie la request
+
+  // Envoi de la requête au serveur
   xhr.send();
 }
 
+/**
+ * Affiche les films à partir d’un document JSON parsé.
+ * @param {Object} data - Données JSON contenant la liste des films.
+ */
 function afficheFilmJson(data) {
-  // Récupérer le conteneur HTML où afficher les films
   let container = document.getElementById("films");
   container.textContent = "";
 
-  // Créer un titre pour la section
   let titre = document.createElement("h2");
   titre.textContent = "Films";
   container.appendChild(titre);
 
-  // Récupérer la liste des films
+  // Récupère la liste des films dans le nœud JSON
   let films = data.film;
-  console.log(films);
 
-  // Parcourir le tableau JSON de films
+  // Création dynamique des cartes pour chaque film
   for (let i = 0; i < films.length; i++) {
-    let filmCard = creerCarteJSON(films[i],"film");
+    let filmCard = creerCarteJSON(films[i], "film");
     container.appendChild(filmCard);
   }
 }
 
+/**
+ * Affiche les séries à partir d’un document JSON parsé.
+ * @param {Object} data - Données JSON contenant la liste des séries.
+ */
 function afficheSerieJson(data) {
-  // Récupérer le conteneur HTML où afficher les films
   let container = document.getElementById("series");
   container.textContent = "";
 
-  // Créer un titre pour la section
   let titre = document.createElement("h2");
-  titre.textContent = "Series";
+  titre.textContent = "Séries";
   container.appendChild(titre);
 
-  // Récupérer la liste des films
   let series = data.serie;
-  console.log(series);
 
-  // Parcourir le tableau JSON de films
   for (let i = 0; i < series.length; i++) {
-    let serieCard = creerCarteJSON(series[i],"serie");
+    let serieCard = creerCarteJSON(series[i], "serie");
     container.appendChild(serieCard);
   }
 }
 
+/**
+ * Affiche les documentaires à partir d’un document JSON parsé.
+ * @param {Object} data - Données JSON contenant la liste des documentaires.
+ */
 function afficheDocuJson(data) {
-  // Récupérer le conteneur HTML où afficher les films
   let container = document.getElementById("docu");
   container.textContent = "";
 
-  // Créer un titre pour la section
   let titre = document.createElement("h2");
   titre.textContent = "Documentaires";
   container.appendChild(titre);
 
-  // Récupérer la liste des films
   let docu = data.documentaire;
-  console.log(docu);
 
-  // Parcourir le tableau JSON de films
   for (let i = 0; i < docu.length; i++) {
-    let docuCard = creerCarteJSON(docu[i],"documentaire");
+    let docuCard = creerCarteJSON(docu[i], "documentaire");
     container.appendChild(docuCard);
   }
 }
 
+/**
+ * Affiche les mangas à partir d’un document JSON parsé.
+ * @param {Object} data - Données JSON contenant la liste des mangas.
+ */
 function afficheMangaJson(data) {
-  // Récupérer le conteneur HTML où afficher les films
   let container = document.getElementById("manga");
   container.textContent = "";
 
-  // Créer un titre pour la section
   let titre = document.createElement("h2");
   titre.textContent = "Mangas";
   container.appendChild(titre);
 
-  // Récupérer la liste des films
   let mangas = data.manga;
-  console.log(mangas);
 
-  // Parcourir le tableau JSON de films
   for (let i = 0; i < mangas.length; i++) {
-    let mangaCard = creerCarteJSON(mangas[i],"manga");
+    let mangaCard = creerCarteJSON(mangas[i], "manga");
     container.appendChild(mangaCard);
   }
 }
 
-function creerCarteJSON(item,type) {
+/**
+ * Crée dynamiquement une carte (film, série, manga, documentaire) à partir des données JSON.
+ * @param {Object} item - Élément JSON contenant les informations de la carte.
+ * @param {string} type - Type de contenu ("film", "serie", "manga", "documentaire").
+ * @returns {HTMLElement} - Élément HTML représentant la carte.
+ */
+function creerCarteJSON(item, type) {
   // Création du conteneur principal
   let card = document.createElement("div");
   card.className = "card";
 
-  // Récupération des valeurs JSON
+  // Extraction des informations depuis l’objet JSON
   let nom = item.nom;
   let genre = item.genre;
   let real = item.realisateur;
   let dateSortie = item.dateSortie;
   let resumer = item.resumer;
-
   let url = item.url;
-  let itemId = item.id; // on récupère bien ton identifiant
-  let itemType = type;
+  let itemId = item.id;
 
-  // Image
+  // Création de l’image
   let image = document.createElement("img");
   image.src = url;
   image.alt = nom;
   image.className = "card-image";
 
-  // Conteneur d’infos
+  // Création du conteneur d’informations
   let infoDiv = document.createElement("div");
   infoDiv.className = "card-info";
 
@@ -149,22 +177,22 @@ function creerCarteJSON(item,type) {
 
   // Genre
   let genreElement = document.createElement("p");
-  genreElement.innerHTML = `<strong>Genre:</strong> ${genre}`;
+  genreElement.innerHTML = `<strong>Genre :</strong> ${genre}`;
 
   // Réalisateur
   let realElement = document.createElement("p");
-  realElement.innerHTML = `<strong>Réalisateur:</strong> ${real}`;
+  realElement.innerHTML = `<strong>Réalisateur :</strong> ${real}`;
 
   // Date de sortie
   let dateElement = document.createElement("p");
-  dateElement.innerHTML = `<strong>Date de sortie:</strong> ${dateSortie}`;
+  dateElement.innerHTML = `<strong>Date de sortie :</strong> ${dateSortie}`;
 
   // Résumé
   let resumerElement = document.createElement("p");
   resumerElement.className = "resume";
-  resumerElement.innerHTML = `<strong>Résumé:</strong> ${resumer}`;
+  resumerElement.innerHTML = `<strong>Résumé :</strong> ${resumer}`;
 
-  // Assemblage
+  // Assemblage des éléments
   infoDiv.appendChild(titreElement);
   infoDiv.appendChild(genreElement);
   infoDiv.appendChild(realElement);
@@ -174,6 +202,7 @@ function creerCarteJSON(item,type) {
   card.appendChild(image);
   card.appendChild(infoDiv);
 
+  // Ajout d’un événement : clic sur la carte → redirection vers la page de détails
   card.onclick = function () {
     window.location.href = `details.html?id=${itemId}&type=${type}`;
   };
@@ -181,9 +210,10 @@ function creerCarteJSON(item,type) {
   return card;
 }
 
+/**
+ * Attente du chargement complet du DOM avant d’exécuter le script principal.
+ */
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("Le DOM est chargé, lancement de nitflex avec DOMParser...");
-
-  // Execute la fonction chargerNitflexXml
-  chargerNitflexJson();
+  console.log("Le DOM est chargé, lancement de Nitflex avec JSON...");
+  chargerNitflexJson(); // Lancement du chargement des données
 });

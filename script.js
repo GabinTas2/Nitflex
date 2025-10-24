@@ -15,7 +15,6 @@ function chargerNitflexXml() {
     // verifie si la requete réussi
     // status 200 = ok (succès)
     if (xhr.status === 200) {
-      // Parser la reponse du serveur avec JSON.parse();
       // On créé une instance  de DOMParser
       let parser = new DOMParser();
       // console.log(parser)

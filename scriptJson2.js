@@ -1,3 +1,11 @@
+/**
+ * Charge dynamiquement le fichier JSON principal (netflop.json),
+ * récupère les paramètres d'URL (id et type),
+ * puis affiche l'élément correspondant sur la page.
+ * 
+ * @function chargerNitflexJson
+ * @returns {void}
+ */
 function chargerNitflexJson() {
   let urlParams = getUrlParams();
   let itemId = urlParams.id;
@@ -11,42 +19,54 @@ function chargerNitflexJson() {
     if (xhr.status === 200) {
       let data = JSON.parse(xhr.responseText);
       let item = chercherItemById(data, itemType, itemId);
+      console.log(item)
       afficheItem(item, itemType);
     } else {
       console.error("Erreur de chargement JSON :", xhr.status);
     }
   };
 
-  // gérer les erreurs réseaux
   xhr.onerror = function () {
     console.error("erreur reseau lors du chargement du fichier xml");
     alert("impossible de charger les données. Vérifier votre connexion !");
   };
-  // on envoie la request
+
   xhr.send();
 }
 
+/**
+ * Affiche un élément spécifique (film, série, manga ou documentaire)
+ * dans le conteneur HTML principal.
+ * 
+ * @function afficheItem
+ * @param {Object} item - Élément JSON contenant les informations à afficher.
+ * @param {string} itemType - Type de l'élément ("film", "serie", "documentaire", "manga").
+ * @returns {void}
+ */
 function afficheItem(item, itemType) {
-  // Récupérer le conteneur HTML où afficher les films
   let container = document.getElementById("image-choisi");
   container.textContent = "";
 
-  // Créer un titre pour la section
   let titre = document.createElement("h2");
   titre.textContent = itemType;
   container.appendChild(titre);
 
-  // Récupérer la liste des films
   let items = item;
   console.log(items);
 
-  // Parcourir le tableau JSON de films
   let itemCard = creerCarteJSON(items);
   container.appendChild(itemCard);
 }
 
+/**
+ * Crée dynamiquement une carte (film, série, manga, documentaire)
+ * à partir des données JSON fournies.
+ * 
+ * @function creerCarteJSON
+ * @param {Object} item - Élément JSON contenant les informations de la carte.
+ * @returns {HTMLElement} - Élément HTML représentant la carte complète.
+ */
 function creerCarteJSON(item) {
-  // Création du conteneur principal
   let card = document.createElement("div");
   card.className = "card";
 
@@ -58,33 +78,28 @@ function creerCarteJSON(item) {
   let resumer = item.resumer;
   let url = item.url;
 
-  // Image
+  // Image principale
   let image = document.createElement("img");
   image.src = url;
   image.alt = nom;
   image.className = "card-image";
 
-  // Conteneur d’infos
+  // Conteneur des infos
   let infoDiv = document.createElement("div");
   infoDiv.className = "card-info";
 
-  // Titre
   let titreElement = document.createElement("h3");
   titreElement.textContent = nom;
 
-  // Genre
   let genreElement = document.createElement("p");
   genreElement.innerHTML = `<strong>Genre:</strong> ${genre}`;
 
-  // Réalisateur
   let realElement = document.createElement("p");
   realElement.innerHTML = `<strong>Réalisateur:</strong> ${real}`;
 
-  // Date de sortie
   let dateElement = document.createElement("p");
   dateElement.innerHTML = `<strong>Date de sortie:</strong> ${dateSortie}`;
 
-  // Résumé
   let resumerElement = document.createElement("p");
   resumerElement.className = "resume";
   resumerElement.innerHTML = `<strong>Résumé:</strong> ${resumer}`;
@@ -102,6 +117,15 @@ function creerCarteJSON(item) {
   return card;
 }
 
+/**
+ * Recherche un élément précis dans le fichier JSON selon son type et son identifiant.
+ * 
+ * @function chercherItemById
+ * @param {Object} data - Données JSON complètes provenant du fichier netflop.json.
+ * @param {string} itemType - Type de contenu à rechercher ("film", "serie", "documentaire", "manga").
+ * @param {string} itemId - Identifiant unique de l'élément à trouver.
+ * @returns {Object|null} - L'élément JSON correspondant, ou null si introuvable.
+ */
 function chercherItemById(data, itemType, itemId) {
   let categMap = {
     film: { categorie: "films", tableau: data.netflop.films.film },
@@ -110,12 +134,13 @@ function chercherItemById(data, itemType, itemId) {
       categorie: "documentaires",
       tableau: data.netflop.documentaires.documentaire,
     },
-    manga: { categorie: "manga", tableau: data.netflop.mangas.manga },
+    manga: { categorie: "manga", tableau: data.netflop.mangas.manga }
   };
 
   let config = categMap[itemType];
+  console.log(config)
 
-  if(!config){
+  if (!config) {
     return null;
   }
 
@@ -129,6 +154,12 @@ function chercherItemById(data, itemType, itemId) {
   return null;
 }
 
+/**
+ * Extrait les paramètres 'id' et 'type' présents dans l'URL de la page.
+ * 
+ * @function getUrlParams
+ * @returns {{id: string|null, type: string|null}} - Objet contenant les paramètres d'URL.
+ */
 function getUrlParams() {
   let params = new URLSearchParams(window.location.search);
   return {
@@ -137,4 +168,5 @@ function getUrlParams() {
   };
 }
 
+// Lancement automatique du chargement du JSON au chargement de la page
 chargerNitflexJson();
