@@ -280,7 +280,7 @@ function creerSlider(items, type) {
   // Créer un bouton pour naviguer vers la droite
   const btnD = document.createElement("button");
   // Ajouter les classes CSS pour le style et la position
-  btnG.classList.add("slider-but", "btn-droite");
+  btnD.classList.add("slider-but", "btn-droite");
   // Ajouter le symbole flèche droite (►) avec code HTML
   btnD.innerHTML = "&#9654;";
 
@@ -294,7 +294,7 @@ function creerSlider(items, type) {
 
   // === AJOUTER TOUTES LES CARTES ===
   // Parcourir chaque élément (film ou série) du tableau items
-  for (i = 0; i < items.length; i++) {
+  for (let i = 0; i < items.length; i++) {
     // Créer une carte pour cet élément
     let itemCard = creerCarteTMDB(items[i], type);
     // Ajouter la carte au wrapper
@@ -306,7 +306,7 @@ function creerSlider(items, type) {
   function defile(direction) {
     // Calculer la distance de scroll (80% de la largeur visible)
     const scrollDistance = wrapper.clientWidth * 0.8;
-    // Si direction est 'next', scroller vers la droite
+    // Si direction est 'droite', scroller vers la droite
     if (direction === "droite") {
       wrapper.scrollBy({ left: scrollDistance, behavior: "smooth" });
     }
@@ -335,23 +335,24 @@ function creerSlider(items, type) {
     // Scroller vers la gauche
     defile("gauche");
     // Après 300ms, mettre à jour l'état des boutons (attendre la fin de l'animation)
-    setTimeout(btnUpdate(), 300);
+    setTimeout(btnUpdate, 300);
   });
   // Quand on clique sur le bouton suivant
   btnD.addEventListener("click", function () {
     // Scroller vers la droite
     defile("droite");
     // Après 300ms, mettre à jour l'état des boutons
-    setTimeout(btnUpdate(), 300);
+    setTimeout(btnUpdate, 300);
   });
+
   // === ÉVÉNEMENT DE SCROLL ===
   // Quand l'utilisateur scroll manuellement, mettre à jour les boutons
-  wrapper.addEventListener("scroll", btnUpdate());
+  wrapper.addEventListener("scroll", btnUpdate);
 
   // === INITIALISATION ===
   // Vérifier l'état initial des boutons après un court délai
   // (nécessaire pour que le DOM soit bien rendu)
-  setTimeout(btnUpdate(), 100);
+  setTimeout(btnUpdate, 100);
 
   // === ASSEMBLER LE SLIDER ===
   // Ajouter le bouton précédent au conteneur
@@ -359,10 +360,11 @@ function creerSlider(items, type) {
   // Ajouter le wrapper des cartes au conteneur
   containerSlider.appendChild(wrapper);
   // Ajouter le bouton suivant au conteneur
-  containerSlider.appendChild(btn);
+  containerSlider.appendChild(btnD);
   // Retourner le slider complet
   return containerSlider;
 }
+
 
 /**
  * Créer une carte HTML complète pour afficher un film ou une série
@@ -372,11 +374,15 @@ function creerSlider(items, type) {
  */
 function creerCarteTMDB(item, type) {
   console.log(item, type);
+
+  const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
+
   // === CRÉER LE CONTENEUR PRINCIPAL ===
   // Créer un div qui va contenir toute la carte
   const containerCard = document.createElement("div");
   // Ajouter la classe CSS 'card' pour le style
   containerCard.classList.add("card");
+
   // === EXTRAIRE LES DONNÉES SELON LE TYPE ===
   // Si c'est un film, utiliser 'title', sinon utiliser 'name' (pour les séries)
   let nom;
@@ -387,108 +393,163 @@ function creerCarteTMDB(item, type) {
     nom = item.name;
     console.log(nom);
   }
+
   // Si c'est un film, utiliser 'release_date', sinon 'first_air_date' (séries)
   let date;
   if (type === "movie") {
     date = item.release_date;
-    console.log(date)
+    console.log(date);
   } else {
     date = item.first_air_date;
-    console.log(date)
+    console.log(date);
   }
+
   // Récupérer le résumé, ou mettre un message par défaut s'il n'existe pas
   let resumer;
-  if(!item.overview){
-    console.log("Pas de résumer")
-  }else{
-    resumer = item.overview
-    console.log(resumer)
+  if (!item.overview) {
+    resumer = "Résumé indisponible.";
+    console.log("Pas de résumer");
+  } else {
+    resumer = item.overview;
+    console.log(resumer);
   }
+
   // Récupérer la note moyenne et la formater à 1 décimale (ex: 7.3)
   // Si pas de note, afficher 'N/A'
   let note;
-  if(!item.vote_average){
-    console.log("N/A")
-  }else{
-    note = item.vote_average.toFixed(1)
-    console.log(note)
+  if (!item.vote_average) {
+    note = "N/A";
+    console.log("N/A");
+  } else {
+    note = item.vote_average.toFixed(1);
+    console.log(note);
   }
+
   // Construire l'URL complète de l'image (affiche du film)
   // Si poster_path existe, utiliser l'URL TMDB, sinon image placeholder
   let imageUrl;
-  if(!item.poster_path){
-    console.log("wait")
-  }else{
-    imageUrl = item.poster_path
-    console.log(imageUrl)
+  if (!item.poster_path) {
+    imageUrl = "image/placeholder.webp";
+    console.log("wait");
+  } else {
+    imageUrl = `${IMAGE_BASE_URL}${item.poster_path}`;
+    console.log(imageUrl);
   }
 
   // === CRÉER L'IMAGE ===
   // Créer un élément img pour l'affiche du film
-  const img = document.createElement('img')
+  const img = document.createElement("img");
   // Définir la source de l'image
-  img.setAttribute('src').textContent = item.poster_path;
+  img.src = imageUrl;
   // Définir le texte alternatif (pour l'accessibilité)
-  img.setAttribute('alt').textContent= `image du ${type}`
+  img.alt = `image du ${type}`;
   // Ajouter la classe CSS pour le style
+  img.classList.add("affiche");
   // Gérer les erreurs de chargement d'image
   // Si l'image ne charge pas, afficher une image placeholder
-  
+  img.onerror = function () {
+    console.error("l'image ne charge pas");
+    img.src = "image/placeholder.webp";
+  };
 
   // === CRÉER LE CONTENEUR DES INFORMATIONS ===
   // Créer un div pour contenir toutes les informations textuelles
+  const containerInfo = document.createElement("div");
   // Ajouter la classe CSS pour le style
+  containerInfo.classList.add("conteneur-info");
 
   // === CRÉER LE TITRE ===
   // Créer un élément h3 pour le titre du film/série
+  const titre = document.createElement("h3");
   // Définir le texte du titre
-
-  // === CRÉER L'ÉLÉMENT NOTE ===
-  // Créer un paragraphe pour afficher la note
-  // Définir le contenu HTML avec l'étoile et la note
-
-  // === AJOUTER UNE COULEUR SELON LA NOTE ===
-  // Convertir la note en nombre pour la comparer
-  // Si note >= 7, couleur verte (bonne note)
-  // Si note entre 5 et 7, couleur orange (note moyenne)
-  // Si note < 5, couleur rouge (mauvaise note)
-
-  // === CRÉER L'ÉLÉMENT DATE DE SORTIE ===
-  // Créer un paragraphe pour la date de sortie
-  // Si dateSortie existe, la formater en français (jj/mm/aaaa)
-  // Sinon afficher 'Date inconnue'
-  // Définir le contenu HTML avec la date formatée
+  titre.textContent = nom;
+  containerInfo.appendChild(titre);
 
   // === CRÉER LE BADGE DE TYPE ===
   // Créer un span pour afficher le type (Film ou Série)
+  const badge = document.createElement("span");
   // Ajouter la classe CSS
+  badge.classList.add("badge-type");
   // Si type est 'movie', afficher "🎬 Film", sinon "📺 Série"
+  if (type === "movie") {
+    badge.textContent = "🎬 Film";
+  } else if (type === "tv") {
+    badge.textContent = "📺 Série";
+  } else {
+    badge.textContent = "📁 Autre";
+  }
   // Ajouter des styles inline pour le badge (fond rouge, texte blanc, arrondi)
+  badge.style.backgroundColor = "red";
+  badge.style.color = "white";
+  badge.style.padding = "4px 8px";
+  badge.style.borderRadius = "12px";
+  badge.style.fontWeight = "bold";
+  badge.style.fontSize = "0.9em";
+  badge.style.display = "inline-block";
+  badge.style.marginBottom = "6px";
+  containerInfo.appendChild(badge);
+
+  // === CRÉER L'ÉLÉMENT NOTE ===
+  // Créer un paragraphe pour afficher la note
+  const notation = document.createElement("p");
+  // Définir le contenu HTML avec l'étoile et la note
+  notation.textContent = note;
+  // === AJOUTER UNE COULEUR SELON LA NOTE ===
+  // Convertir la note en nombre pour la comparer
+  if (!isNaN(note)) {
+    // Si note >= 7, couleur verte (bonne note)
+    if (note >= 7) notation.style.color = "green";
+    // Si note entre 5 et 7, couleur orange (note moyenne)
+    else if (note > 5 && note < 7) notation.style.color = "orange";
+    // Si note < 5, couleur rouge (mauvaise note)
+    else notation.style.color = "red";
+  }
+  containerInfo.appendChild(notation);
+
+  // === CRÉER L'ÉLÉMENT DATE DE SORTIE ===
+  // Créer un paragraphe pour la date de sortie
+  const dateP = document.createElement("p");
+  // Si dateSortie existe, la formater en français (jj/mm/aaaa)
+  if (date) {
+    const [annee, mois, jours] = date.split("-");
+    const dateFormat = `${jours}/${mois}/${annee}`;
+    dateP.textContent = `Sortie: ${dateFormat}`;
+  } else {
+    dateP.textContent = "Date inconnue";
+  }
+  containerInfo.appendChild(dateP);
 
   // === CRÉER LE CONTENEUR DU RÉSUMÉ ===
   // Créer un div pour contenir le résumé
+  const resumeDiv = document.createElement("div");
   // Ajouter la classe CSS
+  resumeDiv.classList.add("resume-container");
 
   // === CRÉER L'ÉLÉMENT RÉSUMÉ ===
   // Créer un paragraphe pour le résumé
+  const resumeP = document.createElement("p");
   // Ajouter la classe CSS
+  resumeP.classList.add("resume");
   // Ajouter des styles inline pour limiter à 3 lignes avec ellipsis (...)
-  // overflow: hidden = cacher le débordement
-  // text-overflow: ellipsis = ajouter ... à la fin
-  // -webkit-line-clamp: 3 = limiter à 3 lignes
+  resumeP.style.overflow = "hidden"; // cacher le débordement
+  resumeP.style.textOverflow = "ellipsis"; // ajouter ... à la fin
+  resumeP.style.display = "-webkit-box"; // nécessaire pour le line-clamp
+  resumeP.style.webkitBoxOrient = "vertical"; // orientation verticale du texte
+  resumeP.style.webkitLineClamp = "3"; // limiter à 3 lignes
   // Définir le contenu HTML avec le résumé
-  // Ajouter le résumé au conteneur
+  resumeP.textContent = resumer;
+  // Ajouter le paragraphe dans le conteneur
+  resumeDiv.appendChild(resumeP);
+  // Ajouter le conteneur du résumé dans containerInfo
+  containerInfo.appendChild(resumeDiv);
 
   // === ASSEMBLER TOUS LES ÉLÉMENTS ===
-  // Ajouter le titre au conteneur d'informations
-  // Ajouter le badge de type
-  // Ajouter la note
-  // Ajouter la date de sortie
-  // Ajouter le conteneur du résumé
   // Ajouter l'image à la carte
+  containerCard.appendChild(img);
   // Ajouter les informations à la carte
+  containerCard.appendChild(containerInfo);
 
-  // === AJOUTER UN ÉVÉNEMENT DE CLIC ===
+   // === AJOUTER UN ÉVÉNEMENT DE CLIC ===
   // Changer le curseur en pointeur (main) au survol
   // Ajouter un événement click pour ouvrir la page de détails
   // Vérifier que ce n'est pas un bouton de slider qui a été cliqué
@@ -496,7 +557,10 @@ function creerCarteTMDB(item, type) {
   // Construire l'URL de la page de détails selon le type (film ou série)
   // Ouvrir l'URL dans la même fenêtre
   // Retourner la carte complète
+
+  return containerCard;
 }
+
 
 // ========================================
 // FONCTIONS BONUS (non utilisées dans l'interface actuelle)
